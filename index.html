@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastelería Taguapire | Tortas Artesanales y Postres en Maracay y Santa Rita</title>
+    <meta name="description" content="Pastelería Taguapire en Maracay (Sede La Coromoto) y Santa Rita, Aragua. Tortas artesanales, torta marmoleada, postres frescos para llevar y entrega a domicilio.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Fraunces, Pacifico & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Paleta Rosa Pastel y Rosa Claro Casi Blanco -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Fraunces"', 'serif'],
+                        script: ['"Pacifico"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: {
+                            snow: '#FFF8FA',
+                            light: '#FFF0F5',
+                            soft: '#FCE7F3',
+                            pastel: '#FBCFE8',
+                            border: '#F9A8D4',
+                            lilac: '#F5D0FE'
+                        },
+                        berry: {
+                            DEFAULT: '#DB2777',
+                            bright: '#EC4899',
+                            dark: '#BE185D',
+                            deep: '#9D174D'
+                        },
+                        cocoa: {
+                            DEFAULT: '#240B14',
+                            muted: '#4A1525',
+                            soft: '#6E2B41'
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            dark: '#1EBE5D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Barra de desplazamiento personalizada en tonos rosa pastel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F472B6;
+            border-radius: 9999px;
+        }
+        .navbar-glass-pink {
+            background: rgba(255, 248, 250, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        @keyframes cakeBounce {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-3px) rotate(3deg); }
+        }
+        .animate-cake {
+            animation: cakeBounce 3.2s ease-in-out infinite;
+        }
+        .hero-text-glow {
+            text-shadow: 0 2px 14px rgba(255, 248, 250, 0.98), 0 0 4px rgba(255, 255, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="bg-blush-snow text-cocoa font-sans antialiased selection:bg-berry-bright selection:text-white overflow-x-hidden">
+
+    <!-- CONFIGURACIÓN DE CONTACTOS EXCLUSIVOS POR SEDE -->
+    <script>
+        const WHATSAPP_COROMOTO = "584124859109";
+        const WHATSAPP_SANTA_RITA = "584128322496";
+    </script>
+
+    <!-- 1. CABECERA FLOTANTE DIVERTIDA Y DULCE TIPO PÍLDORA -->
+    <header class="fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 transition-all">
+        <div class="max-w-6xl mx-auto navbar-glass-pink border-2 border-blush-border/80 rounded-full shadow-lg shadow-berry/10 px-4 sm:px-6">
+            <div class="flex items-center justify-between h-14 sm:h-16 gap-3">
+                <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+                    <!-- Ícono SVG de Pastel con tamaño explícito fijo -->
+                    <div class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-berry to-berry-bright text-white flex items-center justify-center shadow-md shadow-berry/25 animate-cake group-hover:scale-105 transition-transform">
+                        <svg width="24" height="24" class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
+                            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/>
+                            <path d="M2 21h20"/>
+                            <path d="M7 8v3"/>
+                            <path d="M12 8v3"/>
+                            <path d="M17 8v3"/>
+                            <path d="M7 4h.01"/>
+                            <path d="M12 4h.01"/>
+                            <path d="M17 4h.01"/>
+                        </svg>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 min-w-0 pr-2">
+                        <span class="font-display text-base sm:text-lg font-bold text-cocoa leading-none">Pastelería</span>
+                        <span class="font-script text-xl sm:text-2xl text-berry leading-none tracking-wide pr-1">Taguapire</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-2 text-sm font-bold text-cocoa-muted shrink-0">
+                    <a href="#especialidades" class="px-3.5 py-1.5 rounded-full hover:bg-blush-soft hover:text-berry transition-all hover:-translate-y-0.5">Especialidades</a>
+                    <a href="#sedes" class="px-3.5 py-1.5 rounded-full hover:bg-blush-soft hover:text-berry transition-all hover:-translate-y-0.5">Nuestras Sedes</a>
+                    <a href="#resenas" class="px-3.5 py-1.5 rounded-full hover:bg-blush-soft hover:text-berry transition-all hover:-translate-y-0.5">Reseñas</a>
+                </nav>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a
+                        href="#sedes"
+                        class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-berry to-berry-bright hover:from-berry-dark hover:to-berry text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all shadow-md shadow-berry/25 hover:scale-105">
+                        <span>Pedir Ahora</span>
+                    </a>
+
+                    <button
+                        type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        class="md:hidden p-2.5 rounded-full bg-blush-soft text-berry border border-blush-border/70 hover:bg-blush-pastel transition-colors">
+                        <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" y1="6" x2="20" y2="6"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="18" x2="20" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-blush-snow/95 backdrop-blur-md rounded-3xl border-2 border-blush-pastel px-4 pt-3 pb-4 space-y-1.5 shadow-2xl">
+            <a href="#especialidades" class="mobile-link block px-4 py-2.5 rounded-2xl text-cocoa hover:bg-blush-soft hover:text-berry font-bold text-sm">Especialidades</a>
+            <a href="#sedes" class="mobile-link block px-4 py-2.5 rounded-2xl text-cocoa hover:bg-blush-soft hover:text-berry font-bold text-sm">Nuestras Sedes</a>
+            <a href="#resenas" class="mobile-link block px-4 py-2.5 rounded-2xl text-cocoa hover:bg-blush-soft hover:text-berry font-bold text-sm">Reseñas</a>
+            <div class="pt-1">
+                <a
+                    href="#sedes"
+                    class="mobile-link block text-center bg-gradient-to-r from-berry to-berry-bright text-white font-bold py-3 rounded-full text-sm shadow-sm">
+                    Pedir Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION: FONDO COMPLETO DE PASTEL NÍTIDO + TEXTO LIBRE + IMAGEN PANORÁMICA DEBAJO -->
+    <section id="inicio" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 bg-blush-light overflow-hidden border-b-4 border-berry/20">
+        <!-- Fotografía de fondo cubriendo todo el Hero con nitidez y velo rosa pastel suave -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2000&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/FFF0F5/DB2777?text=Pasteleria+Taguapire';"
+                alt="Fondo de pasteles y tortas artesanales de Pastelería Taguapire"
+                class="w-full h-full object-cover object-center opacity-85">
+            <div class="absolute inset-0 bg-gradient-to-b from-blush-snow/75 via-blush-light/55 to-blush-soft/75"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Título Principal (sin etiqueta superior) -->
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-cocoa leading-[1.12] tracking-tight max-w-4xl mx-auto mb-5 hero-text-glow">
+                El sabor artesanal que convierte cada día en <span class="text-berry italic font-semibold">celebración.</span>
+            </h1>
+
+            <!-- Párrafo Breve Libre (sin recuadro) con alto contraste -->
+            <p class="text-base sm:text-lg text-cocoa font-bold leading-relaxed max-w-2xl mx-auto mb-8 hero-text-glow">
+                Endulza tus momentos con nuestras tortas clásicas, nuestra famosa torta marmoleada y postres frescos preparados cada día con precios accesibles y atención cercana.
+            </p>
+
+            <!-- Botones de Acción Principales -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 mb-10">
+                <a
+                    href="#sedes"
+                    class="inline-flex items-center justify-center gap-2.5 bg-berry hover:bg-berry-dark text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-berry/25 transition-all hover:-translate-y-0.5 text-sm sm:text-base whitespace-nowrap">
+                    <span>Elegir Sede y Pedir</span>
+                    <svg width="18" height="18" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <polyline points="19 12 12 19 5 12"/>
+                    </svg>
+                </a>
+
+                <a
+                    href="#especialidades"
+                    class="inline-flex items-center justify-center gap-2 bg-white/95 hover:bg-blush-soft text-berry-deep font-bold px-7 py-4 rounded-2xl border-2 border-blush-border/80 shadow-md transition-all hover:-translate-y-0.5 text-sm sm:text-base whitespace-nowrap">
+                    <span>Ver Especialidades</span>
+                </a>
+            </div>
+
+            <!-- IMAGEN PANORÁMICA ENMARCADA JUSTO DEBAJO DEL TEXTO Y BOTONES -->
+            <div class="relative max-w-5xl mx-auto">
+                <div class="rounded-[2rem] p-2.5 sm:p-3.5 bg-white/95 border-2 border-blush-pastel shadow-2xl shadow-berry/10">
+                    <div class="aspect-[16/9] sm:aspect-[21/9] rounded-[1.5rem] overflow-hidden relative bg-blush-soft">
+                        <img
+                            src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1600&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/1400x600/FCE7F3/DB2777?text=Tortas+y+Pasteleria+Taguapire';"
+                            alt="Mesa panorámica de tortas decoradas y postres artesanales en Pastelería Taguapire"
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cocoa/55 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-3 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2 text-left">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 text-cocoa text-xs font-bold shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-berry"></span>
+                                Para llevar y entrega a domicilio • Martes a Sábado
+                            </span>
+                            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-berry text-white text-xs font-bold shadow-sm">
+                                2 Sedes en Aragua
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN ESPECIALIDADES / DESTACADOS (#especialidades) -->
+    <section id="especialidades" class="py-16 sm:py-20 bg-blush-snow border-b border-blush-pastel scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-berry font-bold text-xs uppercase tracking-widest block mb-2">Favoritos de Nuestros Clientes</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa">Nuestras Especialidades</h2>
+                </div>
+                <p class="text-cocoa-muted text-sm sm:text-base max-w-md">
+                    Reconocidos por el sabor casero, la frescura diaria y la excelente relación precio-valor en cada torta y postre.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- 1. Torta Marmoleada ("1000 pedazos") -->
+                <article class="bg-blush-light/60 rounded-3xl overflow-hidden border-2 border-blush-pastel hover:border-berry/60 transition-all flex flex-col shadow-md shadow-berry/5 group">
+                    <div class="aspect-[16/10] overflow-hidden bg-blush-soft relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/FCE7F3/DB2777?text=Torta+Marmoleada+1000+Pedazos';"
+                            alt="Torta marmoleada artesanal de chocolate y vainilla esponjosa"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-berry text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            Clásico de la Casa
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-white/85">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-cocoa mb-2">Torta Marmoleada ("1000 Pedazos")</h3>
+                            <p class="text-cocoa-muted text-sm leading-relaxed">
+                                Nuestra famosa torta marmoleada de vainilla y chocolate: esponjosa, húmeda y económica, ideal para compartir en familia a cualquier hora.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Tortas Clásicas y Decoradas -->
+                <article class="bg-blush-light/60 rounded-3xl overflow-hidden border-2 border-blush-pastel hover:border-berry/60 transition-all flex flex-col shadow-md shadow-berry/5 group">
+                    <div class="aspect-[16/10] overflow-hidden bg-blush-soft relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/FCE7F3/DB2777?text=Tortas+Clasicas+y+Decoradas';"
+                            alt="Torta decorada con crema pastel y detalles artesanales"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-blush-soft text-berry-deep border border-blush-border text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            Recién Horneadas
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-white/85">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-cocoa mb-2">Tortas Clásicas y Decoradas</h3>
+                            <p class="text-cocoa-muted text-sm leading-relaxed">
+                                Bizcochos tradicionales con cubiertas de merengue suave, crema batida y chocolate que conquistan por su sabor casero inconfundible.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Postres Individuales y Porciones -->
+                <article class="bg-blush-light/60 rounded-3xl overflow-hidden border-2 border-blush-pastel hover:border-berry/60 transition-all flex flex-col shadow-md shadow-berry/5 group">
+                    <div class="aspect-[16/10] overflow-hidden bg-blush-soft relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/FBCFE8/9D174D?text=Postres+Individuales+y+Porciones';"
+                            alt="Variedad de postres dulces y porciones frescas en vitrina"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-berry text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            Antojo Dulce
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-white/85">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-cocoa mb-2">Postres Individuales y Porciones</h3>
+                            <p class="text-cocoa-muted text-sm leading-relaxed">
+                                Porciones de tortas frías, dulces cremosos y bocados de repostería listos para llevar y disfrutar a precios muy accesibles.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Encargos Especiales para Celebraciones -->
+                <article class="bg-blush-light/60 rounded-3xl overflow-hidden border-2 border-blush-pastel hover:border-berry/60 transition-all flex flex-col shadow-md shadow-berry/5 group">
+                    <div class="aspect-[16/10] overflow-hidden bg-blush-soft relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/FBCFE8/9D174D?text=Encargos+Especiales+Celebraciones';"
+                            alt="Pasteles especiales y cupcakes decorados para cumpleaños y eventos"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-blush-soft text-berry-deep border border-blush-border text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            Cumpleaños & Eventos
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-white/85">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-cocoa mb-2">Encargos Especiales para Celebraciones</h3>
+                            <p class="text-cocoa-muted text-sm leading-relaxed">
+                                Preparamos tu torta personalizada para cumpleaños, aniversarios y reuniones especiales con atención rápida y entrega puntual.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN NUESTRAS SEDES (#sedes): DOS TARJETAS INDEPENDIENTES CON WHATSAPP Y MAPA EXCLUSIVO -->
+    <section id="sedes" class="py-16 sm:py-24 bg-blush-light border-b border-blush-pastel scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+                <span class="text-berry font-bold text-xs uppercase tracking-widest block mb-2">Ubicaciones, Horarios y Contacto Directo</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa mb-3">Nuestras Sedes</h2>
+                <p class="text-cocoa-muted text-sm sm:text-base">
+                    Selecciona la sede de tu preferencia. Cada ubicación cuenta con su propio mapa y su propio botón exclusivo de WhatsApp para atender tu pedido de inmediato.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+
+                <!-- SEDE 1: SEDE LA COROMOTO (MARACAY) -->
+                <div class="bg-blush-snow rounded-3xl p-6 sm:p-8 border-2 border-blush-pastel hover:border-berry/50 transition-all shadow-xl shadow-berry/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-blush-soft text-berry font-bold text-xs uppercase tracking-wider border border-blush-border/50">
+                                Sede 1 • Maracay
+                            </span>
+                            <span class="text-xs font-bold text-cocoa-soft">★ 4.5 (197 reseñas)</span>
+                        </div>
+
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-cocoa mb-6">
+                            Pastelería Taguapire – Sede La Coromoto
+                        </h3>
+
+                        <div class="space-y-5">
+                            <!-- Dirección -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-blush-soft text-berry flex items-center justify-center shrink-0 mt-0.5 border border-blush-border/50">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cocoa text-sm">Dirección</h4>
+                                    <p class="text-cocoa-muted text-sm mt-0.5 leading-relaxed">
+                                        797H+GJV, Prol. Rómulo Gallegos, Maracay 2103, Aragua
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Horario -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-berry text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="font-bold text-cocoa text-sm">Horario de Atención</h4>
+                                    <div class="mt-2 bg-white p-3.5 rounded-2xl border border-blush-pastel space-y-1.5 text-xs sm:text-sm">
+                                        <div class="flex justify-between gap-2">
+                                            <span class="text-cocoa-muted">Martes a Sábado:</span>
+                                            <span class="font-bold text-cocoa">8:00 a.m. – 5:00 p.m.</span>
+                                        </div>
+                                        <div class="flex justify-between gap-2 pt-1 border-t border-blush-pastel/80">
+                                            <span class="text-cocoa-muted">Domingo y Lunes:</span>
+                                            <span class="font-semibold text-berry">Cerrado</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Modalidades y Contacto Exclusivo La Coromoto -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-blush-soft text-berry flex items-center justify-center shrink-0 mt-0.5 border border-blush-border/50">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cocoa text-sm">Contacto Exclusivo La Coromoto</h4>
+                                    <div class="flex flex-wrap items-center gap-2.5 mt-1">
+                                        <a href="tel:+584124859109" class="text-berry hover:text-berry-dark font-bold text-sm sm:text-base transition-colors">
+                                            WhatsApp: +58 412-4859109
+                                        </a>
+                                        <span class="text-blush-border">•</span>
+                                        <a href="tel:02435549809" class="text-cocoa-muted hover:text-berry font-semibold text-xs sm:text-sm transition-colors">
+                                            Fijo: 0243-5549809
+                                        </a>
+                                    </div>
+                                    <p class="text-xs text-cocoa-soft mt-1">
+                                        Modalidades: Para llevar y entrega a domicilio.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mapa Incrustado Sede La Coromoto -->
+                        <div class="mt-6 rounded-2xl overflow-hidden border border-blush-pastel bg-blush-soft h-52 sm:h-56">
+                            <iframe
+                                title="Mapa de Pastelería Taguapire Sede La Coromoto en Prol. Rómulo Gallegos, Maracay"
+                                src="https://maps.google.com/maps?q=797H%2BGJV%2C%20Prol.%20R%C3%B3mulo%20Gallegos%2C%20Maracay%202103%2C%20Aragua&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Botones Exclusivos Sede La Coromoto -->
+                    <div class="mt-6 pt-5 border-t border-blush-pastel space-y-2.5">
+                        <a
+                            id="wa-coromoto-btn"
+                            href="https://wa.me/584124859109?text=Hola%20Pasteler%C3%ADa%20Taguapire%20-%20Sede%20La%20Coromoto%2C%20quisiera%20hacer%20un%20pedido"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2.5 transition-all text-sm shadow-sm">
+                            <svg width="20" height="20" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>WhatsApp Sede La Coromoto (+58 412-4859109)</span>
+                        </a>
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=797H%2BGJV+Prol.+R%C3%B3mulo+Gallegos+Maracay+2103+Aragua"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-blush-soft hover:bg-blush-pastel text-berry-deep font-bold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition-all text-sm border border-blush-border/60">
+                            <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                            </svg>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SEDE 2: SEDE SANTA RITA -->
+                <div class="bg-blush-snow rounded-3xl p-6 sm:p-8 border-2 border-blush-pastel hover:border-berry/50 transition-all shadow-xl shadow-berry/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-blush-soft text-berry font-bold text-xs uppercase tracking-wider border border-blush-border/50">
+                                Sede 2 • Santa Rita
+                            </span>
+                            <span class="text-xs font-bold text-cocoa-soft">★ 4.7 (9 reseñas)</span>
+                        </div>
+
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-cocoa mb-6">
+                            Pastelería Taguapire – Sede Santa Rita
+                        </h3>
+
+                        <div class="space-y-5">
+                            <!-- Dirección -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-blush-soft text-berry flex items-center justify-center shrink-0 mt-0.5 border border-blush-border/50">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cocoa text-sm">Dirección</h4>
+                                    <p class="text-cocoa-muted text-sm mt-0.5 leading-relaxed">
+                                        6C2H+94H, Santa Rita 2106, Aragua
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Horario -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-berry text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="font-bold text-cocoa text-sm">Horario de Atención</h4>
+                                    <div class="mt-2 bg-white p-3.5 rounded-2xl border border-blush-pastel space-y-1.5 text-xs sm:text-sm">
+                                        <div class="flex justify-between gap-2">
+                                            <span class="text-cocoa-muted">Martes a Sábado:</span>
+                                            <span class="font-bold text-cocoa">8:30 a.m. – 5:30 p.m.</span>
+                                        </div>
+                                        <div class="flex justify-between gap-2 pt-1 border-t border-blush-pastel/80">
+                                            <span class="text-cocoa-muted">Domingo y Lunes:</span>
+                                            <span class="font-semibold text-berry">Cerrado</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Modalidades y Contacto Exclusivo Santa Rita -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-blush-soft text-berry flex items-center justify-center shrink-0 mt-0.5 border border-blush-border/50">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cocoa text-sm">Contacto Exclusivo Santa Rita</h4>
+                                    <div class="flex flex-wrap items-center gap-2.5 mt-1">
+                                        <a href="tel:+584128322496" class="text-berry hover:text-berry-dark font-bold text-sm sm:text-base transition-colors">
+                                            WhatsApp: +58 412-8322496
+                                        </a>
+                                    </div>
+                                    <p class="text-xs text-cocoa-soft mt-1">
+                                        Modalidades: Para llevar y entrega a domicilio.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mapa Incrustado Sede Santa Rita -->
+                        <div class="mt-6 rounded-2xl overflow-hidden border border-blush-pastel bg-blush-soft h-52 sm:h-56">
+                            <iframe
+                                title="Mapa de Pastelería Taguapire Sede Santa Rita, Aragua"
+                                src="https://maps.google.com/maps?q=6C2H%2B94H%2C%20Santa%20Rita%202106%2C%20Aragua&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Botones Exclusivos Sede Santa Rita -->
+                    <div class="mt-6 pt-5 border-t border-blush-pastel space-y-2.5">
+                        <a
+                            id="wa-santarita-btn"
+                            href="https://wa.me/584128322496?text=Hola%20Pasteler%C3%ADa%20Taguapire%20-%20Sede%20Santa%20Rita%2C%20quisiera%20hacer%20un%20pedido"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2.5 transition-all text-sm shadow-sm">
+                            <svg width="20" height="20" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>WhatsApp Sede Santa Rita (+58 412-8322496)</span>
+                        </a>
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=6C2H%2B94H+Santa+Rita+2106+Aragua"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-blush-soft hover:bg-blush-pastel text-berry-deep font-bold py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition-all text-sm border border-blush-border/60">
+                            <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                            </svg>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECCIÓN RESEÑAS DE CLIENTES (#resenas) -->
+    <section id="resenas" class="py-16 sm:py-20 bg-blush-snow scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-berry font-bold text-xs uppercase tracking-widest block mb-2">Opiniones Verificadas en Google Maps</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa">Reseñas Destacadas</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+                    <span class="px-3.5 py-2 rounded-full bg-blush-soft text-berry border border-blush-border/60">La Coromoto: ★ 4.5 / 5</span>
+                    <span class="px-3.5 py-2 rounded-full bg-blush-soft text-berry border border-blush-border/60">Santa Rita: ★ 4.7 / 5</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Testimonio 1 -->
+                <div class="bg-blush-light/70 rounded-3xl p-6 border border-blush-pastel flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="text-berry text-sm font-bold mb-3">★★★★★</div>
+                        <p class="text-cocoa-muted text-sm leading-relaxed italic">
+                            "Me gusta mucho sus tortas, son deliciosas y siempre frescas."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-blush-pastel">
+                        <p class="font-bold text-cocoa text-xs">Diana Pinto</p>
+                        <p class="text-[11px] text-cocoa-soft">Sede La Coromoto • Maracay</p>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="bg-blush-light/70 rounded-3xl p-6 border border-blush-pastel flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="text-berry text-sm font-bold mb-3">★★★★★</div>
+                        <p class="text-cocoa-muted text-sm leading-relaxed italic">
+                            "La torta marmoleada '1000 pedazos' es muy buena y económica. Siempre fresca y con excelente sabor."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-blush-pastel">
+                        <p class="font-bold text-cocoa text-xs">Carlos E. Pamqueba P</p>
+                        <p class="text-[11px] text-cocoa-soft">Sede La Coromoto • Maracay</p>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="bg-blush-light/70 rounded-3xl p-6 border border-blush-pastel flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="text-berry text-sm font-bold mb-3">★★★★★</div>
+                        <p class="text-cocoa-muted text-sm leading-relaxed italic">
+                            "Muy buen servicio, atención rápida, torta muy sabrosa y una relación precio-valor excelente."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-blush-pastel">
+                        <p class="font-bold text-cocoa text-xs">Rafael Silva</p>
+                        <p class="text-[11px] text-cocoa-soft">Sede Santa Rita</p>
+                    </div>
+                </div>
+
+                <!-- Testimonio 4 -->
+                <div class="bg-blush-light/70 rounded-3xl p-6 border border-blush-pastel flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="text-berry text-sm font-bold mb-3">★★★★★</div>
+                        <p class="text-cocoa-muted text-sm leading-relaxed italic">
+                            "Ricas tortas y postres y a muy buen precio. ¡Gracias!"
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-blush-pastel">
+                        <p class="font-bold text-cocoa text-xs">Lilian Guevara</p>
+                        <p class="text-[11px] text-cocoa-soft">Sede La Coromoto • Maracay</p>
+                    </div>
+                </div>
+
+                <!-- Testimonio 5 -->
+                <div class="bg-blush-light/70 rounded-3xl p-6 border border-blush-pastel flex flex-col justify-between shadow-sm md:col-span-2 lg:col-span-2">
+                    <div>
+                        <div class="text-berry text-sm font-bold mb-3">★★★★★</div>
+                        <p class="text-cocoa-muted text-sm leading-relaxed italic">
+                            "Recomendados al 100%. Si de calidad y buena atención se trata, no duden en hacer sus pedidos en Pastelería Taguapire."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-blush-pastel">
+                        <p class="font-bold text-cocoa text-xs">Alizon Olmedo</p>
+                        <p class="text-[11px] text-cocoa-soft">Sede Santa Rita</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER LIMPIO EN ROSA PASTEL SUAVE -->
+    <footer class="bg-blush-soft text-cocoa py-12 border-t-4 border-berry">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start pb-8 border-b border-blush-border/60">
+                <!-- Marca -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-full bg-berry text-white flex items-center justify-center shrink-0">
+                            <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
+                                <path d="M2 21h20"/>
+                                <path d="M7 8v3"/>
+                                <path d="M12 8v3"/>
+                                <path d="M17 8v3"/>
+                            </svg>
+                        </div>
+                        <span class="font-display text-xl font-bold text-cocoa">Pastelería <span class="font-script text-berry font-normal pr-1">Taguapire</span></span>
+                    </div>
+                    <p class="text-xs text-cocoa-muted leading-relaxed">
+                        Tortas artesanales y postres frescos en Aragua. Servicio para llevar y entrega a domicilio.
+                    </p>
+                </div>
+
+                <!-- Resumen Sede La Coromoto -->
+                <div class="bg-white/75 rounded-2xl p-4 border border-blush-pastel">
+                    <p class="font-bold text-berry text-xs uppercase tracking-wider mb-1">Sede La Coromoto (Maracay)</p>
+                    <p class="text-xs text-cocoa-muted">797H+GJV, Prol. Rómulo Gallegos, Maracay 2103</p>
+                    <p class="text-xs text-cocoa-muted mt-0.5">Mar–Sáb: 8:00 a.m. – 5:00 p.m.</p>
+                    <a href="https://wa.me/584124859109?text=Hola%20Pasteler%C3%ADa%20Taguapire%20-%20Sede%20La%20Coromoto%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-bold text-berry hover:underline">
+                        WhatsApp: +58 412-4859109
+                    </a>
+                </div>
+
+                <!-- Resumen Sede Santa Rita -->
+                <div class="bg-white/75 rounded-2xl p-4 border border-blush-pastel">
+                    <p class="font-bold text-berry text-xs uppercase tracking-wider mb-1">Sede Santa Rita</p>
+                    <p class="text-xs text-cocoa-muted">6C2H+94H, Santa Rita 2106, Aragua</p>
+                    <p class="text-xs text-cocoa-muted mt-0.5">Mar–Sáb: 8:30 a.m. – 5:30 p.m.</p>
+                    <a href="https://wa.me/584128322496?text=Hola%20Pasteler%C3%ADa%20Taguapire%20-%20Sede%20Santa%20Rita%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-bold text-berry hover:underline">
+                        WhatsApp: +58 412-8322496
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-xs text-cocoa-soft text-center pt-6">
+                © Pastelería Taguapire • Maracay y Santa Rita, Estado Aragua.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS: ENLACES EXCLUSIVOS DE WHATSAPP POR SEDE Y MENÚ MÓVIL -->
+    <script>
+        const msgCoromoto = encodeURIComponent('Hola Pastelería Taguapire - Sede La Coromoto, quisiera hacer un pedido');
+        const msgSantaRita = encodeURIComponent('Hola Pastelería Taguapire - Sede Santa Rita, quisiera hacer un pedido');
+
+        const waCoromotoBtn = document.getElementById('wa-coromoto-btn');
+        if (waCoromotoBtn) {
+            waCoromotoBtn.href = `https://wa.me/${WHATSAPP_COROMOTO}?text=${msgCoromoto}`;
+        }
+
+        const waSantaRitaBtn = document.getElementById('wa-santarita-btn');
+        if (waSantaRitaBtn) {
+            waSantaRitaBtn.href = `https://wa.me/${WHATSAPP_SANTA_RITA}?text=${msgSantaRita}`;
+        }
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
